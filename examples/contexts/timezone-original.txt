@@ -1,0 +1,7 @@
+Bug report:
+
+CSV exports show a one-day shift for users outside UTC. The UI formats dates in the browser locale, while tests expect UTC strings. The export code builds dates with `new Date(year, month, day)`, which applies local timezone offsets. Previous guesses blamed browser cache, but the reproduction follows timezone boundaries exactly.
+
+Expected fix:
+
+Use timezone normalization by constructing dates with Date.UTC before serializing export rows. Add tests that run under a non-UTC timezone.

@@ -1,0 +1,7 @@
+Incident notes:
+
+The billing dashboard shows stale totals immediately after a successful payment mutation. The mutation returns 200 and writes the new invoice amount. The dashboard list reads from the billing-summary query key. The mutation success handler updates the invoice detail cache but never invalidates the billing-summary query key. Support suggested increasing polling, but that hides the root cause and increases load.
+
+Expected fix:
+
+On mutation success, invalidate the billing-summary query key and let the dashboard list refetch.

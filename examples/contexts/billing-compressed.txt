@@ -1,0 +1,7 @@
+Billing dashboard stale after payment mutation:
+
+- mutation success returns 200
+- invoice detail cache updates
+- dashboard uses billing-summary query key
+- missing action: invalidate the billing-summary query key
+- do not solve by increasing polling

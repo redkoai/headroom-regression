@@ -1,0 +1,27 @@
+{
+  "name": "Headroom Regression demo",
+  "command": "node demo-qa.js",
+  "timeoutMs": 10000,
+  "minSimilarity": 0.45,
+  "reportPath": "../reports/demo-report.md",
+  "cases": [
+    {
+      "id": "billing-cache",
+      "question": "Why does the dashboard show stale billing totals after a successful payment mutation?",
+      "originalContextPath": "contexts/billing-original.txt",
+      "compressedContextPath": "contexts/billing-compressed.txt",
+      "requiredFacts": ["mutation success", "invalidate the billing-summary query key"],
+      "forbiddenFacts": ["increase polling"],
+      "minSimilarity": 0.4
+    },
+    {
+      "id": "timezone-export",
+      "question": "Why does the CSV export date shift for users outside UTC?",
+      "originalContextPath": "contexts/timezone-original.txt",
+      "compressedContextPath": "contexts/timezone-compressed.txt",
+      "requiredFacts": ["timezone normalization", "Date.UTC"],
+      "forbiddenFacts": ["browser cache"],
+      "minSimilarity": 0.4
+    }
+  ]
+}

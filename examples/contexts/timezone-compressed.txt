@@ -1,0 +1,7 @@
+CSV date shift:
+
+- affects users outside UTC
+- root cause: local timezone offsets from date construction
+- use timezone normalization
+- construct export dates with Date.UTC before serialization
+- not caused by browser cache

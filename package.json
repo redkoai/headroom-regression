@@ -1,0 +1,27 @@
+{
+  "name": "headroom-regression",
+  "version": "0.1.0",
+  "description": "Regression tests for context compression so cheaper prompts do not quietly change answers.",
+  "type": "module",
+  "bin": {
+    "headroom-regression": "./bin/headroom-regression.js"
+  },
+  "scripts": {
+    "demo": "node ./bin/headroom-regression.js run --config examples/headroom.config.json",
+    "test": "node --test test/*.test.js",
+    "check": "node --check src/*.js && node --check bin/headroom-regression.js && node --check examples/demo-qa.js"
+  },
+  "keywords": [
+    "llm",
+    "rag",
+    "context-window",
+    "evals",
+    "tokens",
+    "ai-agents"
+  ],
+  "author": "redkoai",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
